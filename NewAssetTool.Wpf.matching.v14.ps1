@@ -3937,11 +3937,14 @@ try {
     function Add-SystemDisplayEntries {
         param([System.Windows.DependencyObject]$Root)
         if ($Root -is [System.Windows.FrameworkElement]) {
-            $entry = [pscustomobject]@{ Element=$Root; FontSize=$null; Height=$Root.Height; MinHeight=$Root.MinHeight; Margin=$Root.Margin; Rows=@(); Columns=@() }
+            $entry = [pscustomobject]@{ Element=$Root; FontSize=$null; Height=$Root.Height; MinHeight=$Root.MinHeight; Margin=$Root.Margin; Rows=@(); Columns=@(); TableMetrics=$null }
             if ($Root -is [System.Windows.Controls.Control] -or $Root -is [System.Windows.Controls.TextBlock]) { $entry.FontSize=$Root.FontSize }
             if ($Root -is [System.Windows.Controls.Grid]) {
                 $entry.Rows = @($Root.RowDefinitions | ForEach-Object { [pscustomobject]@{ Row=$_; Height=$_.Height } })
                 $entry.Columns = @($Root.ColumnDefinitions | ForEach-Object { [pscustomobject]@{ Column=$_; Width=$_.Width } })
+            }
+            if ($Root -is [System.Windows.Controls.DataGrid]) {
+                $entry.TableMetrics = [pscustomobject]@{ RowHeight=$Root.RowHeight; HeaderHeight=$Root.ColumnHeaderHeight }
             }
             [void]$script:SystemDisplayEntries.Add($entry)
         }
@@ -3958,6 +3961,11 @@ try {
         foreach ($entry in $script:SystemDisplayEntries) {
             $element = $entry.Element
             if ($null -ne $entry.FontSize) { $element.FontSize = $entry.FontSize * $factor }
+            if ($entry.TableMetrics) {
+                # Generated rows and headers are outside the logical tree captured above.
+                $element.RowHeight = $entry.TableMetrics.RowHeight * $factor
+                $element.ColumnHeaderHeight = $entry.TableMetrics.HeaderHeight * $factor
+            }
             # Recover unused card space and vertical gaps to make room for larger text.
             $gap = if ($compact) { 1.0 / ($factor * $factor) } else { 1.0 }
             $m = $entry.Margin

@@ -711,7 +711,7 @@
                                                     <Setter Property="BorderThickness" Value="0"/>
                                                     <Setter Property="Foreground" Value="#7A8CA3"/>
                                                     <Setter Property="FontWeight" Value="SemiBold"/>
-                                                    <Setter Property="FontSize" Value="12"/>
+                                                    <Setter Property="FontSize" Value="{Binding FontSize, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
                                                     <Setter Property="Padding" Value="12,6,12,6"/>
                                                     <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                                     <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -719,7 +719,7 @@
                                                 <Style TargetType="{x:Type DataGridCell}">
                                                     <Setter Property="BorderThickness" Value="0"/>
                                                     <Setter Property="Padding" Value="12,7,12,7"/>
-                                                    <Setter Property="FontSize" Value="12"/>
+                                                    <Setter Property="FontSize" Value="{Binding FontSize, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
                                                     <Setter Property="HorizontalContentAlignment" Value="Center"/>
                                                     <Setter Property="VerticalContentAlignment" Value="Center"/>
                                                 </Style>

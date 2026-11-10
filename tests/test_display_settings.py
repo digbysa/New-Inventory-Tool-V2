@@ -30,3 +30,14 @@ def test_settings_dialog_xaml_has_scale_control_and_preview_save_cancel_reset():
     assert 'Save-DisplayScale -Percent' in body
     assert 'Set-SystemDisplayScale -Ui $Ui -Percent $previous' in body
     assert '$sender.Tag.Value = 100' in body
+
+
+def test_associated_table_generated_headers_and_cells_follow_grid_font_size():
+    root = ET.parse(ROOT / 'NewAssetTool.matching.v14.xaml').getroot()
+    grid = next(e for e in root.iter() if e.get(XNAME) == 'AssociatedDevicesDataGrid')
+    resources = grid.find(f'{NS}DataGrid.Resources')
+    for target in ('{x:Type DataGridColumnHeader}', '{x:Type DataGridCell}'):
+        style = next(e for e in resources if e.get('TargetType') == target)
+        font = next(e for e in style if e.get('Property') == 'FontSize')
+        assert 'Binding FontSize' in font.get('Value')
+        assert 'AncestorType={x:Type DataGrid}' in font.get('Value')

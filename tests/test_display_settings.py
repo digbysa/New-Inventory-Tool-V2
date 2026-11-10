@@ -41,3 +41,9 @@ def test_associated_table_generated_headers_and_cells_follow_grid_font_size():
         font = next(e for e in style if e.get('Property') == 'FontSize')
         assert 'Binding FontSize' in font.get('Value')
         assert 'AncestorType={x:Type DataGrid}' in font.get('Value')
+
+
+def test_associated_table_scale_keeps_original_twelve_point_baseline():
+    capture = SCRIPT.split('function Add-SystemDisplayEntries', 1)[1].split('function Set-SystemDisplayScale', 1)[0]
+    table = capture.split('if ($Root -is [System.Windows.Controls.DataGrid])', 1)[1].split('[void]$script:SystemDisplayEntries.Add', 1)[0]
+    assert '$entry.FontSize = 12' in table

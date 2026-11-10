@@ -3944,6 +3944,9 @@ try {
                 $entry.Columns = @($Root.ColumnDefinitions | ForEach-Object { [pscustomobject]@{ Column=$_; Width=$_.Width } })
             }
             if ($Root -is [System.Windows.Controls.DataGrid]) {
+                # The original table's cell/header styles used 12, independently of
+                # the larger inherited DataGrid font. Preserve that 100% baseline.
+                $entry.FontSize = 12
                 $entry.TableMetrics = [pscustomobject]@{ RowHeight=$Root.RowHeight; HeaderHeight=$Root.ColumnHeaderHeight }
             }
             [void]$script:SystemDisplayEntries.Add($entry)

@@ -44,17 +44,17 @@ $element=[pscustomobject]@{ FontSize=14.0; Height=400.0; MinHeight=350.0; Margin
 $row=[pscustomobject]@{ Height=[System.Windows.GridLength]::new(48) }
 $column=[pscustomobject]@{ Width=[System.Windows.GridLength]::new(95) }
 $script:SystemDisplayEntries=@([pscustomobject]@{
-    Element=$element; FontSize=14.0; Height=400.0; MinHeight=350.0; Margin=$margin; TableMetrics=[pscustomobject]@{ RowHeight=42.0; HeaderHeight=40.0 }
+    Element=$element; FontSize=12.0; Height=400.0; MinHeight=350.0; Margin=$margin; TableMetrics=[pscustomobject]@{ RowHeight=42.0; HeaderHeight=40.0 }
     Rows=@([pscustomobject]@{ Row=$row; Height=$row.Height })
     Columns=@([pscustomobject]@{ Column=$column; Width=$column.Width })
 })
 $script:SystemDisplayScale=100
 $ui=@{ CommentsTextBox=[pscustomobject]@{ MinHeight=0 }; SystemPageHost=[pscustomobject]@{ Dispatcher=[System.Windows.Threading.FakeDispatcher]::new() } }
 Set-SystemDisplayScale -Ui $ui -Percent 125
-if ($element.FontSize -ne 17.5 -or $element.MinHeight -ne 0 -or -not [double]::IsNaN($element.Height)) { throw 'Larger mode did not enlarge text and reclaim fixed space.' }
+if ($element.FontSize -ne 15 -or $element.MinHeight -ne 0 -or -not [double]::IsNaN($element.Height)) { throw 'Larger mode did not enlarge text and reclaim fixed space.' }
 if ($row.Height.IsAbsolute) { throw 'Headers should follow their contents.' }
 Set-SystemDisplayScale -Ui $ui -Percent 150
-if ($element.FontSize -ne 21 -or $element.RowHeight -ne 63 -or $element.ColumnHeaderHeight -ne 60) { throw 'Table/text scale compounded or failed to scale from baseline.' }
+if ($element.FontSize -ne 18 -or $element.RowHeight -ne 63 -or $element.ColumnHeaderHeight -ne 60) { throw 'Table/text scale compounded or failed to scale from baseline.' }
 Set-SystemDisplayScale -Ui $ui -Percent 100
-if ($element.RowHeight -ne 42 -or $element.ColumnHeaderHeight -ne 40 -or $element.FontSize -ne 14 -or $element.Height -ne 400 -or $element.MinHeight -ne 350 -or $element.Margin.Top -ne 10 -or $row.Height.Value -ne 48 -or $column.Width.Value -ne 95) { throw 'Reset did not restore baseline geometry.' }
+if ($element.RowHeight -ne 42 -or $element.ColumnHeaderHeight -ne 40 -or $element.FontSize -ne 12 -or $element.Height -ne 400 -or $element.MinHeight -ne 350 -or $element.Margin.Top -ne 10 -or $row.Height.Value -ne 48 -or $column.Width.Value -ne 95) { throw 'Reset did not restore baseline geometry.' }
 'PASS: preference persistence, bounds, corrupt-file fallback, larger fonts, compact spacing, noncompounding preview, reset.'
